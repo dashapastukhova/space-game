@@ -1,0 +1,50 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #05060f; }
+body { font-family: "Courier New", monospace; color: #cfd6ff; }
+canvas { display: block; }
+
+#hud {
+  position: fixed; top: 14px; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 28px; font-size: 18px; letter-spacing: 2px; white-space: nowrap;
+  color: #3ff3ff; text-shadow: 0 0 8px #3ff3ff; pointer-events: none;
+}
+#hud b { font-size: 22px; }
+
+#controls { position: fixed; bottom: 12px; right: 14px; display: flex; gap: 8px; }
+
+button {
+  font: 700 18px "Courier New", monospace; letter-spacing: 2px;
+  color: #3ff3ff; background: rgba(63, 243, 255, 0.06);
+  border: 2px solid #3ff3ff; border-radius: 6px; padding: 10px 22px;
+  cursor: pointer; text-shadow: 0 0 6px #3ff3ff; box-shadow: 0 0 10px rgba(63,243,255,.35);
+  transition: background .15s, transform .1s;
+}
+button:hover { background: rgba(63, 243, 255, 0.18); }
+button:active { transform: scale(0.96); }
+button.small { font-size: 13px; padding: 6px 12px; }
+button[hidden] { display: none; }
+
+#overlay {
+  position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: rgba(5, 6, 15, 0.72); backdrop-filter: blur(2px);
+}
+#overlay.hidden { display: none; }
+.panel { text-align: center; padding: 36px 48px; border: 1px solid #1d2550; border-radius: 12px; background: rgba(10,12,30,.85); }
+.panel h1 { font-size: 44px; letter-spacing: 6px; color: #3ff3ff; text-shadow: 0 0 14px #3ff3ff; margin-bottom: 16px; }
+.panel p { line-height: 1.6; margin-bottom: 24px; }
+.panel .buttons { display: flex; gap: 14px; justify-content: center; margin-bottom: 20px; }
+.panel .keys { font-size: 13px; color: #6a7399; margin: 0; }
+
+#levelUp {
+  position: fixed; top: 38%; left: 50%; transform: translate(-50%, -50%);
+  font-size: 40px; font-weight: 700; letter-spacing: 5px; color: #ff9f1c;
+  text-shadow: 0 0 16px #ff9f1c; pointer-events: none; opacity: 0; transition: opacity .4s;
+}
+#levelUp.show { opacity: 1; }
+
+#lives { color: #ff3b4e; text-shadow: 0 0 8px #ff3b4e; letter-spacing: 4px; }
+#lives .lost { color: #3a2030; text-shadow: none; }
+#hud.hit { animation: hudhit .4s; }
+@keyframes hudhit { 0%,100% { transform: translateX(-50%); } 25% { transform: translateX(calc(-50% - 6px)); } 75% { transform: translateX(calc(-50% + 6px)); } }
+.panel .stats { font-size: 20px; color: #ff9f1c; text-shadow: 0 0 8px #ff9f1c; }
+#startBtn[hidden] { display: none; }

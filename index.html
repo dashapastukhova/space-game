@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orbit Cleanup</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="hud">
+    <span>SCORE <b id="score">0</b></span>
+    <span>LEVEL <b id="level">1</b></span>
+    <span>LIVES <b id="lives">♥♥♥</b></span>
+    <span>NEXT <b id="next">30</b>s</span>
+  </div>
+  <div id="controls">
+    <button id="pauseBtn" class="small" title="Pause (P / Esc)">❚❚ Pause</button>
+    <button id="replayBtn" class="small" title="Restart (R)">↻ Replay</button>
+  </div>
+  <canvas id="game"></canvas>
+
+  <div id="overlay">
+    <div class="panel">
+      <h1 id="overlayTitle">ORBIT CLEANUP</h1>
+      <p id="overlayText">Pilot the drone, collect orange space junk and dodge red meteors.<br>You have 3 lives. Every 30 seconds, debris gets faster and denser.</p>
+      <div class="buttons">
+        <button id="startBtn">▶ Start</button>
+        <button id="overlayReplayBtn" hidden>↻ Replay</button>
+      </div>
+      <p class="keys">Move: Arrows / WASD · Pause: P or Esc · Replay: R</p>
+    </div>
+  </div>
+  <div id="levelUp"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
